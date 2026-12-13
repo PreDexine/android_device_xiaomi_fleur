@@ -196,6 +196,8 @@ ro.vendor.radio.max.multisim=dsds
 ro.vendor.num_md_protocol=2
 ro.vendor.sim_me_lock_mode=3
 telephony.active_modems.max_count=2
+persist.log.tag.RILMUXD=I
+persist.log.tag.RfxHandlerMgr=I
 
 # Surface Flinger
 debug.sf.auto_latch_unsignaled=1
