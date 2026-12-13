@@ -64,9 +64,8 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_KERNEL_CMDLINE := \
     bootopt=64S3,32N2,64N2 \
     cgroup.memory=nokmem \
-    sysctl.kernel.sched_pelt_multiplier=4 \
+    sysctl.kernel.sched_pelt_multiplier=1 \
     androidboot.serialconsole=0 \
-    cgroup_disable=memory \
     log_buf_len=1024K
 
 # Bootloader
@@ -141,7 +140,7 @@ VENDOR_SECURITY_PATCH := 2024-12-01
 # SEPolicy
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
 # VINTF
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
