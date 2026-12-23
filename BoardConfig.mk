@@ -63,7 +63,6 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 BOARD_KERNEL_CMDLINE := \
     bootopt=64S3,32N2,64N2 \
-    cgroup.memory=nokmem \
     sysctl.kernel.sched_pelt_multiplier=1 \
     androidboot.serialconsole=0 \
     log_buf_len=1024K
