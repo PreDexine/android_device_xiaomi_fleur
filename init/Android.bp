@@ -34,7 +34,7 @@ prebuilt_etc {
 prebuilt_etc {
     name: "init.nfc.fleur.rc",
     src: "init.nfc.fleur.rc",
-    sub_dir: "init",
+    relative_install_path: "init/hw",
     vendor: true,
 }
 
