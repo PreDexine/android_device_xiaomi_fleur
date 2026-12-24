@@ -1,3 +1,5 @@
+typeattribute hal_power_default mlstrustedsubject;
+
 # To do powerhint on nodes defined in powerhint.json
 allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
 allow hal_power_default cgroup:dir search;
