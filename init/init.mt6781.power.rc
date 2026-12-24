@@ -44,7 +44,7 @@ on init
     write /dev/cpuctl/background/cpu.shares 512
     write /dev/cpuctl/system-background/cpu.shares 512
     write /dev/cpuctl/background/cpu.uclamp.min 0
-    write /dev/cpuctl/background/cpu.uclamp.max 50
+    write /dev/cpuctl/background/cpu.uclamp.max 30
     write /dev/cpuctl/system-background/cpu.uclamp.min 0
     write /dev/cpuctl/system-background/cpu.uclamp.max 30
 
@@ -88,10 +88,13 @@ on init
     write /dev/cpuctl/system/cpu.shares 20480
 
 on boot
-    # Grant PowerHAL write access to Mali GPU tuning nodes
-    chown system system /sys/devices/platform/13000000.mali/js_ctx_scheduling_mode
-    chown system system /sys/devices/platform/13000000.mali/js_scheduling_period
-    chown system system /sys/devices/platform/13000000.mali/dvfs_period
+    # Grant PowerHAL (user root, group system) write access to Mali GPU tuning nodes
+    chown root system /sys/devices/platform/13000000.mali/js_ctx_scheduling_mode
+    chmod 0664 /sys/devices/platform/13000000.mali/js_ctx_scheduling_mode
+    chown root system /sys/devices/platform/13000000.mali/js_scheduling_period
+    chmod 0664 /sys/devices/platform/13000000.mali/js_scheduling_period
+    chown root system /sys/devices/platform/13000000.mali/dvfs_period
+    chmod 0664 /sys/devices/platform/13000000.mali/dvfs_period
 
 on property:sys.boot_completed=1
     # PowerHAL Hint Processing
