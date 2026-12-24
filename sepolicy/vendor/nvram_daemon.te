@@ -1,1 +1,2 @@
 allow nvram_daemon persist_data_file:dir { search };
+rw_dir_file(nvram_daemon, persist_data_file)
