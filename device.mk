@@ -266,8 +266,7 @@ PRODUCT_PACKAGES += \
     WifiOverlayFleur
 
 PRODUCT_PACKAGES += \
-    LineageApertureOverlayFleur \
-    LineageSettingsProviderOverlayFleur
+    LineageApertureOverlayFleur
 
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
